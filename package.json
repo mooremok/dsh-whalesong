@@ -1,0 +1,51 @@
+{
+  "name": "dsh-whalesong",
+  "version": "0.1.0",
+  "description": "Plays a whale-song sound when a DeepSeek Harness conversation finishes, and lets you use your own audio instead.",
+  "author": "mooremok",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mooremok/dsh-whalesong.git"
+  },
+  "homepage": "https://github.com/mooremok/dsh-whalesong#readme",
+  "bugs": {
+    "url": "https://github.com/mooremok/dsh-whalesong/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "notification",
+    "sound",
+    "whale"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

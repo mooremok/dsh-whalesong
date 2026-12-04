@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Whalesong",
+    "description": "Plays a whale-song sound whenever a conversation finishes (DSH returns from running to idle). Open this plugin on the Plugins page and use its Sound settings to upload your own audio (up to 10 MB and 30 seconds), preview it, set the volume, or turn it off. The DSH page must stay open; background conversations count and subagent sessions do not. Uploaded audio stays in this browser."
+  }
+}
