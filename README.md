@@ -36,20 +36,28 @@ DeepSeek Harness（DSH）插件：每次对话结束（会话从“运行中”�
 
 本包是标准的 DSH 组合包（bundle）：`dsh.bundle.patch` 插入一行 `whalesong`，`dsh.client` 声明浏览器半；宿主半 `index.js` 为空。仓库没有构建步骤，发布的就是当前源码。
 
+从 GitHub 安装（推荐）：
+
+```sh
+dsh plugin --profile <name> add github:mooremok/dsh-whalesong#<40 位 commit>
+```
+
+生产环境建议锁定完整 commit；不锁则跟随默认分支，仓库后续推送会改变实际运行的代码。
+
 从本地目录安装：
 
 ```sh
 dsh plugin --profile <name> add ./dsh-whalesong
 ```
 
-或在 DSH 的 **插件** 面板用 **添加插件** 选择该目录。停用或移除后提示音立即停止。
+或在 DSH 的 **插件** 面板用 **添加插件** 填入上面的 spec。停用或移除后提示音立即停止。
 
 ## 发布
 
-- 包名 `dsh-whalesong`（npm 上目前未占用）；直接 `pnpm publish --access public`。
+- 仓库：<https://github.com/mooremok/dsh-whalesong>（MIT，topics：`dsh-plugin`、`deepseek-harness`、`dsh`）。
+- npm：包名 `dsh-whalesong`，可直接 `pnpm publish --access public`；也可以只交付 `pnpm pack` 的 tarball，或放进插件索引（静态 JSON，见 DSH 文档）。
 - 已声明 `engines.dsh`（`>=0.2.2-rc.5 <0.3.0`），安装时会按运行中的 DSH 版本检查。
-- 发布前请补一个 `LICENSE`（当前仓库没有许可证文件），作者、主页和仓库地址按你的实际情况补进 `package.json`。
-- 也可以只交付 `pnpm pack` 生成的 tarball，或放进插件索引（插件索引是一个静态 JSON，见 DSH 文档）。
+- 发布前请按实际情况补 `author`、`repository`、`homepage`（已填 mooremok 的仓库）。
 
 ## 兼容性
 
